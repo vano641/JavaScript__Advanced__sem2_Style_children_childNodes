@@ -9,31 +9,23 @@
 
 <body>
     <!-- Задача 2
-    1) С помощью querySelector найти параграф с классом text
-    2) Вывести в консоль соседний элемент h2
-    3) Вывести в консоль родительский элемент content
-    4) Вывести в консоль картинку
-    5) Вывести в консоль родительский элемент elem -->
+    1) С помощью querySelector найти элемент h2 и вывести в консоль всех его родителей
+    до тех пор пока не будет ошибка (body, html ...) -->
 
-    <div class="elem">
-        <img src="#" alt="photo">
-        <div class="content">
-            <h2 class="heading">Lorem, ipsum dolor.</h2>
-            <p class="text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Vel, perspiciatis.</p>
+    <div class="item">
+        <div class="elem">
+            <div class="info">
+                <h2 class="subtitle"></h2>
+            </div>
         </div>
     </div>
-
     <script>
     // 1)    
-        const pEl = document.querySelector('.text');
-    // 2)
-        console.log(pEl.previousElementSibling); // <h2 class="heading">Lorem, ipsum dolor.</h2>
-    // 3)
-        console.log(pEl.parentElement);
-    // 4) 
-        console.log(pEl.parentElement.previousElementSibling);
-    // 5)
-        console.log(pEl.parentElement.parentElement);
+        let h2El = document.querySelector('.subtitle');
+        while (h2El.parentElement) { // пока есть родительский элемент цикл работает
+            h2El = h2El.parentElement
+            console.log(h2El);
+        }
     </script>
 </body>
 
