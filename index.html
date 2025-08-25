@@ -8,30 +8,32 @@
 </head>
 
 <body>
-    <!-- Задача 1
-    1) Дан блок, внутри него создать элемент div с классом item,
-    разместить текст "Элемент внутри" и задать стили
-        * Цвет текста - синий
-        * Рамка сплошная - черная
-        * Цвет фона #f8f8f8
-        * Внутренний отступ 16px
-    2) Добавить данному блоку класс item__1 (использовать setAttribute) -->
+    <!-- Задача 2
+    1) С помощью querySelector найти параграф с классом text
+    2) Вывести в консоль соседний элемент h2
+    3) Вывести в консоль родительский элемент content
+    4) Вывести в консоль картинку
+    5) Вывести в консоль родительский элемент elem -->
 
-    <div class="block"></div>
+    <div class="elem">
+        <img src="#" alt="photo">
+        <div class="content">
+            <h2 class="heading">Lorem, ipsum dolor.</h2>
+            <p class="text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Vel, perspiciatis.</p>
+        </div>
+    </div>
 
     <script>
-        const blockEl = document.querySelector('.block');
-        const itemEl = document.createElement('div');
-        itemEl.classList.add('item');
-        itemEl.style.color = 'blue';
-        itemEl.style.border = '1px solid black';
-        itemEl.style.backgroundColor = '#f8f8f8';
-        itemEl.style.padding = '16px';
-        itemEl.textContent = 'Элемент внутри';
-
-        itemEl.setAttribute('class', 'item__1');
-
-        blockEl.appendChild(itemEl);
+    // 1)    
+        const pEl = document.querySelector('.text');
+    // 2)
+        console.log(pEl.previousElementSibling); // <h2 class="heading">Lorem, ipsum dolor.</h2>
+    // 3)
+        console.log(pEl.parentElement);
+    // 4) 
+        console.log(pEl.parentElement.previousElementSibling);
+    // 5)
+        console.log(pEl.parentElement.parentElement);
     </script>
 </body>
 
