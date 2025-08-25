@@ -8,23 +8,34 @@
 </head>
 
 <body>
-    <!-- Задача 2
-    1) С помощью querySelector найти элемент h2 и вывести в консоль всех его родителей
-    до тех пор пока не будет ошибка (body, html ...) -->
+    <!-- Задача 4
+    1) Дано поле ввода и кнопка отправить, необходимо реализовать функционал:
+        - если пользователь нажимает кнопку "Отправить", а поле ввода пустое, то
+          под полем ввода и кнопкой должен появиться заголовок h2 с текстом:
+          "Вы не заполнили поле ввода"
+    2) Цвет у рамки сделать красным -->
 
-    <div class="item">
-        <div class="elem">
-            <div class="info">
-                <h2 class="subtitle"></h2>
-            </div>
-        </div>
-    </div>
+    <form class="form" action="#">
+        <input class="form__input" type="text">
+        <button class="btn">Отправить</button>
+    </form>
     <script>
     // 1)    
-        let h2El = document.querySelector('.subtitle');
-        while (h2El.parentElement) { // пока есть родительский элемент цикл работает
-            h2El = h2El.parentElement
-            console.log(h2El);
+        const formEl = document.querySelector('.form');
+        const inputEl = formEl.querySelector('.form__input');
+        const bthEl = formEl.querySelector('.btn');
+
+        const h2El = document.createElement('h2');
+        h2El.textContent = 'Вы не заполнили поле ввода';
+
+        bthEl.onclick = function () {
+            if (inputEl.value) { // проверка поля на наличие данных
+                console.log('Данные введены');
+            } else {
+                formEl.appendChild(h2El); // сообщение внутри формы
+                // formEl.parentElement.appendChild(h2El); добавляет сообщение в виде элемента внутри body (выносит за границы формы)
+                inputEl.style.border = '1px solid red';
+            }
         }
     </script>
 </body>
